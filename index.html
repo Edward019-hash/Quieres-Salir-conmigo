@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>¿Quieres ser? | Edward-Night</title>
+    <style>
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #1e1135);
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Estrellas de fondo sutiles */
+    body::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(2px 2px at 20px 30px, #dbb9ff, rgba(0,0,0,0));
+        background-size: 50px 50px;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(30, 20, 50, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 30px 40px;
+        border-radius: 30px;
+        border: 2px solid #c89eff;
+        box-shadow: 0 0 40px rgba(128, 0, 255, 0.3);
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    #gifContainerImg {
+        width: 60%;
+        height: 60%;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(183, 126, 255, 0.4);
+        border: 2px solid #c89eff;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 18px;
+        margin: 12px;
+        cursor: pointer;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    #siBtn {
+        background: linear-gradient(95deg, #b77eff, #d69eff);
+        color: #2a0b3a;
+        border: 2px solid #ffd966;
+        box-shadow: 0 0 15px rgba(183, 126, 255, 0.5);
+    }
+
+    #noBtn {
+        background: linear-gradient(95deg, #ff2d75, #ff69b4);
+        color: white;
+        border: 2px solid #ffd966;
+        box-shadow: 0 0 15px rgba(255, 45, 117, 0.5);
+    }
+    
+    #siBtn:hover {
+        transform: scale(1.05);
+        background: linear-gradient(95deg, #c994ff, #e8b0ff);
+        box-shadow: 0 0 25px rgba(183, 126, 255, 0.8);
+    }
+    
+    #noBtn:hover {
+        transform: scale(1.05);
+        background: linear-gradient(95deg, #ff4d88, #ff85c1);
+        box-shadow: 0 0 25px rgba(255, 45, 117, 0.8);
+    }
+
+    .bg-green {
+        background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #1e1135);
+    }
+
+    #messageContainer {
+        font-size: 28px;
+        color: #ffd966;
+        font-family: 'Arial', sans-serif;
+        text-shadow: 0 0 10px #ff69b4, 0 0 20px #8a2be2;
+        animation: pulse 0.6s infinite alternate;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    @keyframes pulse {
+        from { transform: scale(1); text-shadow: 0 0 5px #ff69b4; }
+        to { transform: scale(1.1); text-shadow: 0 0 20px #ff69b4; }
+    }
+
+    #question {
+        color: #ffd966;
+        text-shadow: 0 0 10px #ff69b4;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    /* Crédito del autor */
+    .author-credit {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        font-family: 'Arial', sans-serif;
+        font-size: 0.85rem;
+        color: #dbb9ff;
+        text-shadow: 0 0 8px #b77eff;
+        background: rgba(26, 10, 46, 0.7);
+        backdrop-filter: blur(5px);
+        padding: 6px 15px;
+        border-radius: 40px;
+        z-index: 100;
+        letter-spacing: 1px;
+        border: 1px solid rgba(183, 126, 255, 0.5);
+        pointer-events: none;
+        font-weight: bold;
+    }
+
+    /* Ajustes responsivos */
+    @media (max-width: 600px) {
+        .container {
+            padding: 20px 25px;
+        }
+        #question {
+            font-size: 1.3rem;
+        }
+        button {
+            padding: 8px 20px;
+            font-size: 14px;
+        }
+        #messageContainer {
+            font-size: 20px;
+        }
+        .author-credit {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            bottom: 10px;
+            right: 10px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div id="gifContainer">
+            <img id="gifContainerImg" src="https://i.pinimg.com/1200x/34/f7/7b/34f77bdaf8498cb67e57bc4b4893b5a5.jpg" alt="Imagen Inicial" >
+        </div>
+        <div id="happyGifContainer" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha5final.gif?raw=true" alt="Ositos Felices" style="width: 100%; height: 100%; border-radius: 20px;">
+        </div>
+        <div id="happyGifContainer2" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha6final.gif?raw=true" alt="Ositos Felices" style="width: 100%; height: 100%; border-radius: 20px;">
+        </div>
+        <div id="happyGifContainer3" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha7final.gif?raw=true" alt="Ositos Felices" style="width: 100%; height: 100%; border-radius: 20px;">
+        </div>
+        <div id="happyGifContainer4" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha9final.gif?raw=true" alt="Ositos Felices" style="width: 100%; height: 100%; border-radius: 20px;">
+        </div>
+        <div id="sadGifContainer" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha2.gif?raw=true" alt="Osito Triste" style="width: 80%; height: 80%; border-radius: 20px;">
+        </div>
+        <div id="sadGifContainer1" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha3.gif?raw=true" alt="Osito Triste" style="width: 80%; height: 80%; border-radius: 20px;">
+        </div>
+        <div id="sadGifContainer2" style="display: none;">
+            <img src="https://github.com/Ronald1234-2/musica/blob/main/mocha4.gif?raw=true" alt="Osito Triste" style="width: 80%; height: 80%; border-radius: 20px;">
+        </div>
+        
+        <h1 id="question">¿Quieres salir conmigo? 💜</h1>
+        <div id="messageContainer" style="display: none;"></div>
+
+        <button id="siBtn">Sí 💖</button>
+        <button id="noBtn">No 😢</button>
+        
+    </div>
+
+    <!-- 👇 CRÉDITO DEL AUTOR: EDWARD-NIGHT 👇 -->
+    <div class="author-credit">
+        ✨ hecho por Edward-Night ✨
+    </div>
+
+    <script>
+    // Script solicitado
+    let noButtonClickCount = 0;
+    let noButtonState = 0;
+
+    document.getElementById('gifContainer').style.display = 'block';
+
+    document.getElementById('siBtn').addEventListener('click', function() {
+        document.getElementById('sadGifContainer').style.display = 'none';
+        document.getElementById('sadGifContainer1').style.display = 'none';
+        document.getElementById('sadGifContainer2').style.display = 'none';
+        document.getElementById('gifContainer').style.display = 'none';
+        document.getElementById('happyGifContainer').style.display = 'none';
+        document.getElementById('happyGifContainer2').style.display = 'none';
+        document.getElementById('happyGifContainer3').style.display = 'none';
+        document.getElementById('happyGifContainer4').style.display = 'none';
+        let customSadImg = document.getElementById('customSadImg');
+        if (customSadImg) customSadImg.style.display = 'none';
+        let customSadImg2 = document.getElementById('customSadImg2');
+        if (customSadImg2) customSadImg2.style.display = 'none';
+        let customSadImg3 = document.getElementById('customSadImg3');
+        if (customSadImg3) customSadImg3.style.display = 'none';
+        let customSadImg4 = document.getElementById('customSadImg4');
+        if (customSadImg4) customSadImg4.style.display = 'none';
+        let customSadImg5 = document.getElementById('customSadImg5');
+        if (customSadImg5) customSadImg5.style.display = 'none';
+        let customSadImg6 = document.getElementById('customSadImg6');
+        if (customSadImg6) customSadImg6.style.display = 'none';
+
+        document.getElementById('question').style.display = 'none';
+        document.getElementById('siBtn').style.display = 'none';
+        document.getElementById('noBtn').style.display = 'none';
+        document.body.classList.add('bg-green');
+
+        document.getElementById('messageContainer').style.display = 'block';
+        document.getElementById('messageContainer').innerHTML = '¡Sabía que aceptarías! 💜✨ La vamos a pasar bien 💕';
+
+        let gifContainerFinal = document.getElementById('gifContainerFinal');
+        if (!gifContainerFinal) {
+            gifContainerFinal = document.createElement('div');
+            gifContainerFinal.id = 'gifContainerFinal';
+            gifContainerFinal.style.marginTop = '20px';
+            gifContainerFinal.style.display = 'flex';
+            gifContainerFinal.style.justifyContent = 'center';
+            gifContainerFinal.style.alignItems = 'center';
+            let gif = document.createElement('img');
+            gif.src = 'https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif';
+            gif.alt = 'Celebración';
+            gif.style.maxWidth = '80%';
+            gif.style.maxHeight = '400px';
+            gif.style.borderRadius = '20px';
+            gif.style.border = '2px solid #c89eff';
+            gifContainerFinal.appendChild(gif);
+            document.querySelector('.container').appendChild(gifContainerFinal);
+        } else {
+            gifContainerFinal.style.display = 'flex';
+        }
+    });
+
+    document.getElementById('noBtn').addEventListener('click', function() {
+        switch (noButtonState) {
+            case 0:
+                document.getElementById('happyGifContainer').style.display = 'none';
+                document.getElementById('gifContainer').style.display = 'none';
+                let customSadImg = document.getElementById('customSadImg');
+                if (!customSadImg) {
+                    customSadImg = document.createElement('img');
+                    customSadImg.id = 'customSadImg';
+                    customSadImg.src = 'https://i.pinimg.com/736x/aa/b9/01/aab9012fecab26a1e74942e638ea3746.jpg';
+                    customSadImg.alt = 'Triste personalizado';
+                    customSadImg.style.width = '80%';
+                    customSadImg.style.height = '80%';
+                    customSadImg.style.display = 'block';
+                    customSadImg.style.margin = '0 auto';
+                    customSadImg.style.borderRadius = '20px';
+                    customSadImg.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg.style.display = 'block';
+                }
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('noBtn').innerHTML = '¿Seguro que no quieres salir conmigo? 💔';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                document.getElementById('siBtn').style.fontSize = '40px';
+                document.getElementById('siBtn').style.padding = '20px 40px';
+                noButtonClickCount++;
+                noButtonState++;
+                break;
+            case 1:
+                document.getElementById('noBtn').innerHTML = '¿Ni una cita? 💔';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg1 = document.getElementById('customSadImg');
+                if (customSadImg1) customSadImg1.style.display = 'none';
+                let customSadImg2 = document.getElementById('customSadImg2');
+                if (!customSadImg2) {
+                    customSadImg2 = document.createElement('img');
+                    customSadImg2.id = 'customSadImg2';
+                    customSadImg2.src = 'https://i.pinimg.com/736x/f0/db/89/f0db89944ed03e4328337c5f9d42a3a3.jpg';
+                    customSadImg2.alt = 'Triste personalizado 2';
+                    customSadImg2.style.width = '80%';
+                    customSadImg2.style.height = '80%';
+                    customSadImg2.style.display = 'block';
+                    customSadImg2.style.margin = '0 auto';
+                    customSadImg2.style.borderRadius = '20px';
+                    customSadImg2.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg2, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg2.style.display = 'block';
+                }
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer2').style.display = 'none';
+                document.getElementById('siBtn').style.fontSize = '50px';
+                document.getElementById('siBtn').style.padding = '30px 50px';
+                noButtonState++;
+                break;
+            case 2:
+                document.getElementById('noBtn').innerHTML = '¿Ni una salida al cine? 🎬😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg2b = document.getElementById('customSadImg2');
+                if (customSadImg2b) customSadImg2b.style.display = 'none';
+                let customSadImg3 = document.getElementById('customSadImg3');
+                if (!customSadImg3) {
+                    customSadImg3 = document.createElement('img');
+                    customSadImg3.id = 'customSadImg3';
+                    customSadImg3.src = 'https://i.pinimg.com/736x/a2/21/0c/a2210c96613f918ec43f2ebbe4996d79.jpg';
+                    customSadImg3.alt = 'Triste personalizado 3';
+                    customSadImg3.style.width = '80%';
+                    customSadImg3.style.height = '80%';
+                    customSadImg3.style.display = 'block';
+                    customSadImg3.style.margin = '0 auto';
+                    customSadImg3.style.borderRadius = '20px';
+                    customSadImg3.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg3, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg3.style.display = 'block';
+                }
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer2').style.display = 'none';
+                document.getElementById('sadGifContainer1').style.display = 'none';
+                document.getElementById('siBtn').style.fontSize = '60px';
+                document.getElementById('siBtn').style.padding = '40px 60px';
+                noButtonState++;
+                break;
+            case 3:
+                document.getElementById('noBtn').innerHTML = '¿Ni a tomar un café juntos? ☕😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg3b = document.getElementById('customSadImg3');
+                if (customSadImg3b) customSadImg3b.style.display = 'none';
+                let customSadImg4 = document.getElementById('customSadImg4');
+                if (!customSadImg4) {
+                    customSadImg4 = document.createElement('img');
+                    customSadImg4.id = 'customSadImg4';
+                    customSadImg4.src = 'https://i.pinimg.com/736x/fb/60/1e/fb601ee330dfb714d85e5c2b8ff3107c.jpg';
+                    customSadImg4.alt = 'Triste personalizado 4';
+                    customSadImg4.style.width = '80%';
+                    customSadImg4.style.height = '80%';
+                    customSadImg4.style.display = 'block';
+                    customSadImg4.style.margin = '0 auto';
+                    customSadImg4.style.borderRadius = '20px';
+                    customSadImg4.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg4, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg4.style.display = 'block';
+                }
+                document.getElementById('siBtn').style.fontSize = '70px';
+                document.getElementById('siBtn').style.padding = '50px 70px';
+                noButtonState++;
+                break;
+            case 4:
+                document.getElementById('noBtn').innerHTML = '¿Ni a caminar bajo la luna? 🌙💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg4b = document.getElementById('customSadImg4');
+                if (customSadImg4b) customSadImg4b.style.display = 'none';
+                let customSadImg5 = document.getElementById('customSadImg5');
+                if (!customSadImg5) {
+                    customSadImg5 = document.createElement('img');
+                    customSadImg5.id = 'customSadImg5';
+                    customSadImg5.src = 'https://i.pinimg.com/736x/52/56/14/52561495c9fa4914761e617981086ca3.jpg';
+                    customSadImg5.alt = 'Triste personalizado 5';
+                    customSadImg5.style.width = '80%';
+                    customSadImg5.style.height = '80%';
+                    customSadImg5.style.display = 'block';
+                    customSadImg5.style.margin = '0 auto';
+                    customSadImg5.style.borderRadius = '20px';
+                    customSadImg5.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg5, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg5.style.display = 'block';
+                }
+                document.getElementById('siBtn').style.fontSize = '80px';
+                document.getElementById('siBtn').style.padding = '60px 80px';
+                noButtonState++;
+                break;
+            case 5:
+                document.getElementById('noBtn').innerHTML = '¿Ni a ver las estrellas? ⭐😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg5b = document.getElementById('customSadImg5');
+                if (customSadImg5b) customSadImg5b.style.display = 'none';
+                let customSadImg6 = document.getElementById('customSadImg6');
+                if (!customSadImg6) {
+                    customSadImg6 = document.createElement('img');
+                    customSadImg6.id = 'customSadImg6';
+                    customSadImg6.src = 'https://i.pinimg.com/736x/8d/55/3b/8d553b1699cb6ab6036820bd0effa614.jpg';
+                    customSadImg6.alt = 'Triste personalizado 6';
+                    customSadImg6.style.width = '80%';
+                    customSadImg6.style.height = '80%';
+                    customSadImg6.style.display = 'block';
+                    customSadImg6.style.margin = '0 auto';
+                    customSadImg6.style.borderRadius = '20px';
+                    customSadImg6.style.border = '2px solid #c89eff';
+                    document.querySelector('.container').insertBefore(customSadImg6, document.getElementById('happyGifContainer'));
+                } else {
+                    customSadImg6.style.display = 'block';
+                }
+                document.getElementById('siBtn').style.fontSize = '90px';
+                document.getElementById('siBtn').style.padding = '70px 90px';
+                noButtonState++;
+                break;
+            case 6:
+                document.getElementById('noBtn').innerHTML = '¿Ni a bailar juntos? 💃😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6b = document.getElementById('customSadImg6');
+                if (customSadImg6b) customSadImg6b.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '100px';
+                document.getElementById('siBtn').style.padding = '80px 100px';
+                noButtonState++;
+                break;
+            case 7:
+                document.getElementById('noBtn').innerHTML = '¿Ni a compartir un helado? 🍦💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6c = document.getElementById('customSadImg6');
+                if (customSadImg6c) customSadImg6c.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '120px';
+                document.getElementById('siBtn').style.padding = '90px 120px';
+                noButtonState++;
+                break;
+            case 8:
+                document.getElementById('noBtn').innerHTML = '¿Ni a ver el atardecer? 🌅💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6d = document.getElementById('customSadImg6');
+                if (customSadImg6d) customSadImg6d.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '140px';
+                document.getElementById('siBtn').style.padding = '100px 140px';
+                noButtonState++;
+                break;
+            case 9:
+                document.getElementById('noBtn').innerHTML = '¿Ni a tomarnos de la mano? 🤝💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6e = document.getElementById('customSadImg6');
+                if (customSadImg6e) customSadImg6e.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '160px';
+                document.getElementById('siBtn').style.padding = '110px 160px';
+                noButtonState++;
+                break;
+            case 10:
+                document.getElementById('noBtn').innerHTML = '¿Ni a tener una aventura juntos? 🌟💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6f = document.getElementById('customSadImg6');
+                if (customSadImg6f) customSadImg6f.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '180px';
+                document.getElementById('siBtn').style.padding = '120px 180px';
+                noButtonState++;
+                break;
+            case 11:
+                document.getElementById('noBtn').innerHTML = '¿Ni a reírnos juntos? 😂💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6g = document.getElementById('customSadImg6');
+                if (customSadImg6g) customSadImg6g.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '200px';
+                document.getElementById('siBtn').style.padding = '130px 200px';
+                noButtonState++;
+                break;
+            case 12:
+                document.getElementById('noBtn').innerHTML = '¿Ni a tener una historia juntos? 📖💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6h = document.getElementById('customSadImg6');
+                if (customSadImg6h) customSadImg6h.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '220px';
+                document.getElementById('siBtn').style.padding = '140px 220px';
+                noButtonState++;
+                break;
+            case 13:
+                document.getElementById('noBtn').innerHTML = '¿Ni a intentarlo? 💜';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6i = document.getElementById('customSadImg6');
+                if (customSadImg6i) customSadImg6i.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '240px';
+                document.getElementById('siBtn').style.padding = '150px 240px';
+                noButtonState++;
+                break;
+            case 14:
+                document.getElementById('noBtn').innerHTML = '¿De verdad no quieres salir conmigo? 💔😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6j = document.getElementById('customSadImg6');
+                if (customSadImg6j) customSadImg6j.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '260px';
+                document.getElementById('siBtn').style.padding = '160px 260px';
+                noButtonState++;
+                break;
+            case 15:
+                document.getElementById('noBtn').innerHTML = '¿Ni una oportunidad para los dos? 💕';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6k = document.getElementById('customSadImg6');
+                if (customSadImg6k) customSadImg6k.style.display = 'block';
+                document.getElementById('siBtn').style.fontSize = '280px';
+                document.getElementById('siBtn').style.padding = '170px 280px';
+                noButtonState++;
+                break;
+            case 16:
+                document.getElementById('noBtn').innerHTML = '¿De verdad no quieres salir conmigo? 💔😢';
+                document.getElementById('noBtn').style.background = 'linear-gradient(95deg, #ff2d75, #ff69b4)';
+                let customSadImg6l = document.getElementById('customSadImg6');
+                if (customSadImg6l) customSadImg6l.style.display = 'block';
+                document.getElementById('sadGifContainer').style.display = 'none';
+                document.getElementById('sadGifContainer1').style.display = 'none';
+                document.getElementById('sadGifContainer2').style.display = 'none';
+                document.getElementById('gifContainer').style.display = 'block';
+                document.getElementById('happyGifContainer').style.display = 'none';
+                if (customSadImg6l) customSadImg6l.style.display = 'none';
+                noButtonState = 0;
+                break;
+            default:
+                break;
+        }
+    });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
